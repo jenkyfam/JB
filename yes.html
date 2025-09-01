@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay Coffee Date is confirmed! 🎉</title>
+    <link rel="stylesheet" href="yes.css">
+</head>
+<body>
+    <div class="celebration-bg"></div>
+    
+    <main class="container">
+        <div class="success-card">
+            <header class="celebration-header">
+                <h1>🎉 I knew you would say yes! 🎉</h1>
+                <h2>JB Trip confirmed!</h2>
+            </header>
+            
+            
+            <div class="celebration-message">
+                
+                <div class="date-details">
+                    <h3>See you at:</h3>
+                    <p class="location">📍 <strong>Woodland Custom</strong></p>
+                    <p class="datetime">🗓️ <strong>Saturday, Sep 27 tentatively</strong></p>
+                </div>
+                
+            </div>
+            
+            <div class="action-buttons">
+                <button onclick="window.history.back()" class="btn secondary-btn">
+                    ← Go Back
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Add some celebration effects
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎉 Success! Date confirmed! 🎉');
+            
+            // Optional confetti effect (simple)
+            createConfetti();
+        });
+        
+        function shareDate() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Coffee Date Confirmed!',
+                    text: 'Just confirmed a coffee date! 💕',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                // Fallback: copy to clipboard
+                const text = 'Just confirmed a coffee date at Tiong Bahru Bakery on Saturday, Sep 7, 3:00 PM! ☕️💕';
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Date details copied to clipboard! 📋');
+                }).catch(() => {
+                    alert('Unable to share, but the date is confirmed! 🎉');
+                });
+            }
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff6b81', '#ffa8cc', '#ffcccb', '#ffe066', '#ff9999', '#74b9ff', '#fd79a8', '#fdcb6e', '#6c5ce7', '#a29bfe'];
+            const shapes = ['circle', 'square', 'triangle'];
+            
+            // Create multiple bursts for crazy effect
+            for (let burst = 0; burst < 5; burst++) {
+                setTimeout(() => {
+                    const confettiContainer = document.createElement('div');
+                    confettiContainer.className = 'confetti-container';
+                    confettiContainer.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                        z-index: 1000;
+                    `;
+                    document.body.appendChild(confettiContainer);
+                    
+                    // Create LOTS of confetti pieces per burst
+                    for (let i = 0; i < 150; i++) {
+                        setTimeout(() => {
+                            const confetti = document.createElement('div');
+                            const size = Math.random() * 15 + 5; // Random size between 5-20px
+                            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                            const color = colors[Math.floor(Math.random() * colors.length)];
+                            const startX = Math.random() * 100;
+                            const fallDuration = Math.random() * 4 + 2; // 2-6 seconds fall time
+                            const rotation = Math.random() * 720 + 360; // 360-1080 degrees rotation
+                            
+                            let shapeStyle = '';
+                            if (shape === 'circle') {
+                                shapeStyle = 'border-radius: 50%;';
+                            } else if (shape === 'triangle') {
+                                shapeStyle = `
+                                    width: 0;
+                                    height: 0;
+                                    border-left: ${size/2}px solid transparent;
+                                    border-right: ${size/2}px solid transparent;
+                                    border-bottom: ${size}px solid ${color};
+                                    background: transparent;
+                                `;
+                            }
+                            
+                            confetti.style.cssText = `
+                                position: absolute;
+                                width: ${shape === 'triangle' ? 0 : size}px;
+                                height: ${shape === 'triangle' ? 0 : size}px;
+                                background: ${shape === 'triangle' ? 'transparent' : color};
+                                ${shapeStyle}
+                                top: -50px;
+                                left: ${startX}%;
+                                animation: confettiFall${burst}${i} ${fallDuration}s linear forwards;
+                                opacity: ${Math.random() * 0.8 + 0.2};
+                                transform-origin: center;
+                            `;
+                            
+                            // Create unique animation for each piece
+                            const keyframeName = `confettiFall${burst}${i}`;
+                            const keyframes = `
+                                @keyframes ${keyframeName} {
+                                    0% {
+                                        transform: translateY(-50px) rotate(0deg) scale(1);
+                                        opacity: 1;
+                                    }
+                                    50% {
+                                        transform: translateY(50vh) rotate(${rotation/2}deg) scale(${Math.random() * 0.5 + 0.8});
+                                        opacity: 0.8;
+                                    }
+                                    100% {
+                                        transform: translateY(120vh) rotate(${rotation}deg) scale(0.3);
+                                        opacity: 0;
+                                    }
+                                }
+                            `;
+                            
+                            // Add keyframes to stylesheet
+                            const style = document.createElement('style');
+                            style.textContent = keyframes;
+                            document.head.appendChild(style);
+                            
+                            confettiContainer.appendChild(confetti);
+                            
+                            // Remove confetti and its keyframes after animation
+                            setTimeout(() => {
+                                confetti.remove();
+                                style.remove();
+                            }, fallDuration * 1000);
+                        }, i * 20); // Stagger confetti creation every 20ms
+                    }
+                    
+                    // Remove container after all confetti is done
+                    setTimeout(() => confettiContainer.remove(), 8000);
+                }, burst * 300); // Stagger bursts every 300ms
+            }
+        }
+        
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

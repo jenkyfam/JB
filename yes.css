@@ -1,0 +1,386 @@
+/* Success page styles with celebration theme */
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Celebration background animation */
+.celebration-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 15% 25%, rgba(255, 107, 129, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 15%, rgba(255, 179, 213, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 25% 75%, rgba(255, 107, 129, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 75% 85%, rgba(255, 179, 213, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 107, 129, 0.05) 0%, transparent 60%),
+        radial-gradient(circle at 90% 50%, rgba(255, 179, 213, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(255, 107, 129, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 60% 20%, rgba(255, 179, 213, 0.12) 0%, transparent 50%);
+    animation: celebrationSparkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes celebrationSparkle {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+        opacity: 0.9;
+    }
+    33% {
+        transform: translateX(15px) translateY(-25px) rotate(10deg) scale(1.05);
+        opacity: 1;
+    }
+    66% {
+        transform: translateX(-10px) translateY(20px) rotate(-8deg) scale(0.95);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateX(8px) translateY(-15px) rotate(5deg) scale(1.02);
+        opacity: 0.9;
+    }
+}
+
+/* Container and card styles */
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.success-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 50px 40px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    animation: successSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes successSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header styles */
+.celebration-header {
+    margin-bottom: 35px;
+}
+
+.celebration-header h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    animation: celebrationBounce 2s ease-in-out infinite;
+}
+
+.celebration-header h2 {
+    font-size: 2.2em;
+    color: #ff6b81;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+@keyframes celebrationBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    40% {
+        transform: translateY(-10px) scale(1.1);
+    }
+    60% {
+        transform: translateY(-5px) scale(1.05);
+    }
+}
+
+/* GIF container */
+.success-gif-container {
+    margin: 30px 0;
+}
+
+.success-gif {
+    width: 250px;
+    height: 187px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    animation: gifGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes gifGlow {
+    from {
+        box-shadow: 0 12px 30px rgba(255, 107, 129, 0.3);
+    }
+    to {
+        box-shadow: 0 12px 30px rgba(255, 107, 129, 0.6);
+    }
+}
+
+/* Message styles */
+.celebration-message {
+    margin: 40px 0;
+}
+
+.main-message {
+    font-size: 1.5em;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.date-details {
+    background: rgba(255, 107, 129, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    border: 2px solid rgba(255, 107, 129, 0.2);
+}
+
+.date-details h3 {
+    color: #ff6b81;
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.date-details p {
+    font-size: 1.2em;
+    color: #555;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.date-details strong {
+    color: #2c3e50;
+}
+
+.sweet-note {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 179, 213, 0.1);
+    border-radius: 15px;
+    border-left: 4px solid #ff6b81;
+}
+
+.sweet-note p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.signature {
+    font-weight: 600;
+    color: #ff6b81 !important;
+    text-align: right;
+}
+
+/* Button styles */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.btn {
+    font-family: inherit;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    outline: none;
+    min-width: 140px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #ff6b81 0%, #ff8a95 100%);
+    color: white;
+}
+
+.primary-btn:hover,
+.primary-btn:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 129, 0.4);
+}
+
+.secondary-btn {
+    background: linear-gradient(135deg, #95a5a6 0%, #bdc3c7 100%);
+    color: white;
+}
+
+.secondary-btn:hover,
+.secondary-btn:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(149, 165, 166, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Focus styles for accessibility */
+.btn:focus-visible {
+    outline: 3px solid #ff6b81;
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .success-card {
+        padding: 35px 25px;
+        margin: 10px;
+        border-radius: 20px;
+    }
+    
+    .celebration-header h1 {
+        font-size: 2.8em;
+    }
+    
+    .celebration-header h2 {
+        font-size: 1.8em;
+    }
+    
+    .success-gif {
+        width: 200px;
+        height: 150px;
+    }
+    
+    .main-message {
+        font-size: 1.3em;
+    }
+    
+    .date-details {
+        padding: 20px 15px;
+    }
+    
+    .date-details p {
+        font-size: 1.1em;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 400px) {
+    .success-card {
+        padding: 25px 15px;
+    }
+    
+    .celebration-header h1 {
+        font-size: 2.2em;
+    }
+    
+    .celebration-header h2 {
+        font-size: 1.5em;
+    }
+    
+    .success-gif {
+        width: 150px;
+        height: 112px;
+    }
+    
+    .sweet-note p {
+        font-size: 1em;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .celebration-bg {
+        animation: none;
+        opacity: 0.4;
+    }
+    
+    .success-card {
+        animation: none;
+    }
+    
+    .celebration-header h1 {
+        animation: none;
+    }
+    
+    .success-gif {
+        animation: none;
+    }
+    
+    .btn {
+        transition: none;
+    }
+    
+    .btn:hover,
+    .btn:focus-visible {
+        transform: none;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .success-card {
+        border: 2px solid #000;
+        background: white;
+    }
+    
+    .date-details {
+        border: 2px solid #ff6b81;
+        background: white;
+    }
+    
+    .sweet-note {
+        border: 2px solid #ff6b81;
+        background: white;
+    }
+    
+    .primary-btn {
+        background: #ff6b81;
+        border: 2px solid #000;
+    }
+    
+    .secondary-btn {
+        background: #95a5a6;
+        border: 2px solid #000;
+    }
+}
